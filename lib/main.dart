@@ -5,11 +5,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:upgrader/upgrader.dart';
 
 import 'screens/home_screen.dart';
+import 'services/ads.dart';
 import 'state/app_settings.dart';
 import 'theme/palette.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  unawaited(Ads.init());
   runApp(const MyEyes());
 }
 

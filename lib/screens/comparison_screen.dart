@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
@@ -147,8 +148,14 @@ class _ComparisonState extends State<Comparison> {
                   label: Text(context.t('Reset divider', 'Đặt lại thanh chia')),
                 ),
               ),
-            const Divider(),
-            ModeControls(settings: widget.settings, category: widget.category),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              onPressed: () => unawaited(
+                showModeSheet(context, widget.settings, widget.category),
+              ),
+              icon: const AppIcon(AppIcons.adjust),
+              label: Text(context.t('Choose simulation', 'Chọn mô phỏng')),
+            ),
           ],
         ),
       ),

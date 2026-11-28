@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../widgets/ad_banner.dart';
 import '../widgets/app_icon.dart';
 import '../i18n/copy.dart';
 import '../vision/vision_copy.dart';
@@ -48,6 +49,7 @@ class _VisionPickerState extends State<VisionPicker> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
+    bottomNavigationBar: const AdBanner(),
     appBar: AppBar(
       title: Text(context.t('Experience a condition', 'Trải nghiệm bệnh lý')),
     ),

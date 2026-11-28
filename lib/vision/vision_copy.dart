@@ -63,10 +63,7 @@ String filterName(BuildContext context, VisionFilter filter) =>
       ),
       'protanopia' => context.t('Protanopia', 'Protanopia – mù màu đỏ'),
       'protanomaly' => context.t('Protanomaly', 'Protanomaly – giảm sắc đỏ'),
-      'tritanopia' => context.t(
-        'Tritanopia',
-        'Tritanopia – mù màu xanh dương',
-      ),
+      'tritanopia' => context.t('Tritanopia', 'Tritanopia – mù màu xanh dương'),
       'tritanomaly' => context.t(
         'Tritanomaly',
         'Tritanomaly – giảm sắc xanh dương',

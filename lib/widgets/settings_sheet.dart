@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../i18n/copy.dart';
+import '../services/ads.dart';
 import '../state/app_settings.dart';
 
 Future<void> showSettingsSheet(BuildContext context, AppSettings settings) =>
@@ -56,6 +57,13 @@ Future<void> showSettingsSheet(BuildContext context, AppSettings settings) =>
                   ],
                 ),
               ),
+              if (Ads.privacyOptionsRequired)
+                ListTile(
+                  title: Text(
+                    context.t('Ad privacy', 'Quyền riêng tư quảng cáo'),
+                  ),
+                  onTap: () => unawaited(Ads.showPrivacyOptions()),
+                ),
             ],
           ),
         ),

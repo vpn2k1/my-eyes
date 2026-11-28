@@ -10,6 +10,7 @@ import 'package:my_eyes/vision/filters.dart';
 import 'package:my_eyes/widgets/vision_viewport.dart';
 import 'package:my_eyes/vision/vision.dart';
 import 'package:my_eyes/screens/vision_picker_screen.dart';
+import 'package:my_eyes/widgets/ad_banner.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class MemoryPreferences implements SharedPreferencesAsync {
@@ -74,14 +75,21 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 120));
     });
     await tester.pumpAndSettle();
-    expect(find.text('Vision mode'), findsOneWidget);
+    expect(find.text('Vision mode'), findsNothing);
     expect(
       find.bySemanticsLabel('Three stacked lights above a street'),
       findsOneWidget,
     );
+    await tester.tap(find.text('Choose simulation'));
+    await tester.pumpAndSettle();
+    expect(find.text('Vision mode'), findsOneWidget);
     await tester.tap(find.text('Protanopia'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Choose simulation'));
+    await tester.pumpAndSettle();
     tester.widget<Slider>(find.byType(Slider)).onChanged!(.55);
+    await tester.pumpAndSettle();
+    Navigator.of(tester.element(find.byType(Slider))).pop();
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Compare with original'));
     await tester.tap(find.text('Compare with original'));
@@ -97,6 +105,8 @@ void main() {
     await tester.pump();
     expect(tester.widget<Slider>(sliders.first).value, 1);
     await tester.tap(find.text('Side by side'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Choose simulation'));
     await tester.pumpAndSettle();
     expect(tester.widget<Slider>(sliders).value, .55);
     expect(
@@ -381,5 +391,14 @@ void main() {
       allFilters.map((filter) => filterName(captured, filter)).toSet(),
       hasLength(allFilters.length),
     );
+  });
+
+  testWidgets('ad banner takes no space while ads are disabled', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: Scaffold(bottomNavigationBar: AdBanner())),
+    );
+    expect(tester.getSize(find.byType(AdBanner)).height, 0);
   });
 }

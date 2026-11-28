@@ -12,10 +12,7 @@ void main() {
       expect(decoded.width, 3);
       expect(decoded.height, 2);
     }
-    expect(
-      () => preparePreview((Uint8List(10), false)),
-      throwsFormatException,
-    );
+    expect(() => preparePreview((Uint8List(10), false)), throwsFormatException);
   });
 
   test('bakes JPEG EXIF orientation prior to display', () {

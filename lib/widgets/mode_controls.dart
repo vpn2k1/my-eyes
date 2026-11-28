@@ -150,3 +150,27 @@ class ModeControls extends StatelessWidget {
     );
   }
 }
+
+/// Bottom sheet with the mode picker; closes as soon as a mode is chosen.
+Future<void> showModeSheet(
+  BuildContext context,
+  SimulationSettings settings, [
+  FilterCategory? category,
+]) => showModalBottomSheet<void>(
+  context: context,
+  showDragHandle: true,
+  isScrollControlled: true,
+  builder: (_) => SafeArea(
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+      child: ListenableBuilder(
+        listenable: settings,
+        builder: (context, _) => ModeControls(
+          settings: settings,
+          category: category,
+          onSelect: () => Navigator.of(context).pop(),
+        ),
+      ),
+    ),
+  ),
+);

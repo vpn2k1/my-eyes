@@ -1,6 +1,6 @@
 # My Eyes · Nhìn qua đôi mắt của tôi
 
-An offline Flutter app for exploring and comparing modeled differences in color vision. Interface and educational text follow the device's English or Vietnamese locale.
+A Flutter app (core features work offline; banner ads from Google AdMob need a connection) for exploring and comparing modeled differences in color vision. Interface and educational text follow the device's English or Vietnamese locale.
 
 ## Run from source
 
@@ -26,11 +26,11 @@ Use `flutter build apk --debug` to package an Android demo and `flutter build io
 
 ## Regenerate branding and splash screens
 
-The 2D illustration in `assets/branding/logo_source.png` was created with imagegen
-from the photographic eye reference. Its eyelids, blue/amber iris and dark pupil
-are part of the generated PNG artwork, not shapes drawn by code or SVG. The full
+The eye illustration in `assets/branding/logo_source.png` was created with imagegen.
+Its ivory eyelids, blue/amber iris and navy pupil are generated PNG artwork. The full
 prompt is in `assets/branding/logo.prompt.txt`. Prepared logo, icon and splash
-PNGs are saved beside the source. After preparing replacement PNGs, regenerate
+PNGs are saved beside the source. Prepare platform sizes with `python3.11 tools/prepare_branding.py` (Pillow required).
+After preparing replacement PNGs, regenerate
 the platform resources from the project root:
 
 ```sh
@@ -62,3 +62,11 @@ blue/amber artwork is shared through `lib/app_icon.dart`; navigation symbols
 inherit the current icon tint for dark surfaces, and button labels/tooltips
 provide accessibility text. No additional runtime package is required.
 Regenerate the artwork with `python3.11 tools/generate_icons.py` (requires Pillow).
+
+## Google Play handoff
+
+Store copy in Vietnamese and English, graphics and publication checklist are in
+[store/google-play](store/google-play/README.md). The privacy policy is a draft
+requiring developer contact details and a public URL before publication.
+Build the signed bundle with `flutter build appbundle --release` after checking
+release signing and choosing an unused build number.

@@ -75,6 +75,17 @@
 		<string>My Eyes uses your camera to simulate color vision on this device.</string>
 		<key>NSPhotoLibraryUsageDescription</key>
 		<string>My Eyes opens the selected photo to simulate color vision on this device.</string>
+		<key>GADApplicationIdentifier</key>
+		<string>ca-app-pub-6166003229705732~7044721118</string>
+		<key>NSUserTrackingUsageDescription</key>
+		<string>This identifier is used to show you more relevant ads.</string>
+		<key>SKAdNetworkItems</key>
+		<array>
+			<dict>
+				<key>SKAdNetworkIdentifier</key>
+				<string>cstr6suwn9.skadnetwork</string>
+			</dict>
+		</array>
 		<key>UIStatusBarHidden</key>
 		<false/>
 	</dict>

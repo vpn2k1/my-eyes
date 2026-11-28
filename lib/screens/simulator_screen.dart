@@ -412,10 +412,14 @@ class _SimulatorState extends State<Simulator> with WidgetsBindingObserver {
                     )
                   else
                     const SizedBox(height: 120),
-                  const SizedBox(height: 16),
-                  ModeControls(settings: settings, category: widget.category),
                 ],
               ),
+            ),
+            const SizedBox(height: 16),
+            OutlinedButton.icon(
+              onPressed: () => unawaited(_openModeSheet()),
+              icon: const AppIcon(AppIcons.adjust),
+              label: Text(context.t('Choose simulation', 'Chọn mô phỏng')),
             ),
             const SizedBox(height: 12),
             FilledButton.icon(
@@ -672,25 +676,8 @@ class _SimulatorState extends State<Simulator> with WidgetsBindingObserver {
     ),
   );
 
-  Future<void> _openModeSheet() => showModalBottomSheet<void>(
-    context: context,
-    showDragHandle: true,
-    isScrollControlled: true,
-    builder: (_) => SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-        // Reuse the controls the photo and scene paths already use.
-        child: ListenableBuilder(
-          listenable: settings,
-          builder: (context, _) => ModeControls(
-            settings: settings,
-            category: widget.category,
-            onSelect: () => Navigator.of(context).pop(),
-          ),
-        ),
-      ),
-    ),
-  );
+  Future<void> _openModeSheet() =>
+      showModeSheet(context, settings, widget.category);
 
   Widget _errorPanel(BuildContext context, String error) {
     final message = switch (error) {

@@ -171,7 +171,8 @@ void main() {
           await Future<void>.delayed(const Duration(milliseconds: 250));
         });
         await tester.pumpAndSettle();
-        expect(find.text('Vision mode'), findsOneWidget);
+        expect(find.text('Choose simulation'), findsOneWidget);
+        expect(find.text('Compare with original'), findsOneWidget);
         await capture(tester, 'simulator-${brightness.name}');
         await tester.ensureVisible(find.text('Compare with original'));
         await tester.tap(find.text('Compare with original'));

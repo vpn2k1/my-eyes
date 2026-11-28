@@ -15,11 +15,7 @@ enum VisionMode {
 
 const identity = <double>[1, 0, 0, 0, 1, 0, 0, 0, 1];
 const _luminance = <double>[.2126, .7152, .0722];
-const _grayscaleMatrix = <double>[
-  ..._luminance,
-  ..._luminance,
-  ..._luminance,
-];
+const _grayscaleMatrix = <double>[..._luminance, ..._luminance, ..._luminance];
 
 /// Redistributes the signal a deficient eye loses into the channels it can
 /// still tell apart. From Fidaner, Lin and Ozguven's daltonization; derived

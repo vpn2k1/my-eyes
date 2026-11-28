@@ -7,7 +7,14 @@ import '../theme/palette.dart';
 import '../vision/filters.dart';
 import '../vision/vision_copy.dart';
 import '../widgets/app_icon.dart';
+import '../widgets/hero_card.dart';
 import '../widgets/page_column.dart';
+
+const _groupArt = {
+  FilterGroup.redGreen: 'redGreen',
+  FilterGroup.blueYellow: 'blueYellow',
+  FilterGroup.noColor: 'broad',
+};
 
 class Explore extends StatelessWidget {
   const Explore({super.key, required this.openScene});
@@ -52,15 +59,97 @@ class Explore extends StatelessWidget {
           PageColumn(children: [_SceneLibrary(openScene: openScene)]),
           PageColumn(
             children: [
-              Text(context.copy(simulationNotice)),
+              HeroCard(
+                illustration: 'assets/illustrations/compare.webp',
+                title: context.t(
+                  'Why colors can look different',
+                  'Vì sao màu sắc có thể khác nhau',
+                ),
+                body: context.copy(simulationNotice),
+              ),
+              const SizedBox(height: 24),
+              Text(
+                context.t('Everyday situations', 'Tình huống đời thường'),
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
               const SizedBox(height: 12),
-              for (final filter in allFilters)
+              for (final scene in scenes)
                 Card(
-                  child: ListTile(
-                    title: Text(filterName(context, filter)),
-                    subtitle: Text(context.copy(filterNote(filter))),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () => openScene(scene),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        AspectRatio(
+                          aspectRatio: 900 / 560,
+                          child: Image.asset(
+                            scene.asset,
+                            fit: BoxFit.cover,
+                            semanticLabel: context.copy(scene.alt),
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                context.copy(scene.title),
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                              const SizedBox(height: 4),
+                              Text(context.copy(scene.barrier)),
+                              const SizedBox(height: 4),
+                              Text(
+                                context.copy(scene.tip),
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
+              const SizedBox(height: 12),
+              Text(
+                context.t('Vision modes', 'Các chế độ sắc giác'),
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              for (final group in filterCatalog.entries) ...[
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    if (_groupArt[group.key] case final art?) ...[
+                      Image.asset(
+                        'assets/illustrations/$art.webp',
+                        width: 56,
+                        height: 56,
+                        excludeFromSemantics: true,
+                      ),
+                      const SizedBox(width: 12),
+                    ],
+                    Expanded(
+                      child: Text(
+                        context.copy(groupTitle(group.key)),
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.primary,
+                          letterSpacing: .8,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                for (final filter in group.value)
+                  Card(
+                    child: ListTile(
+                      title: Text(filterName(context, filter)),
+                      subtitle: Text(context.copy(filterNote(filter))),
+                    ),
+                  ),
+              ],
               const SizedBox(height: 20),
               Text(
                 context.t('References', 'Nguồn tham khảo'),

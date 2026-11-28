@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../i18n/copy.dart';
 import '../vision/vision_copy.dart';
+import '../widgets/ad_banner.dart';
 import '../widgets/hero_card.dart';
 import '../widgets/onboarding_example.dart';
 import '../widgets/page_column.dart';
@@ -15,6 +16,7 @@ class Guidance extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
+    bottomNavigationBar: const AdBanner(),
     appBar: AppBar(
       title: const Text('My Eyes'),
       actions: [
