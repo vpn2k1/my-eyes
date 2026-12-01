@@ -1,0 +1,124 @@
+{
+  "project_info": {
+    "project_number": "529401607724",
+    "project_id": "vpndigital89",
+    "storage_bucket": "vpndigital89.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:529401607724:android:f78a1f246b556e187f8389",
+        "android_client_info": {
+          "package_name": "vp.nam.battle.paper"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3HE9dzGc1FVQgPYh14Fy2qinxg0v3gWM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:529401607724:android:43280b7da2ae26677f8389",
+        "android_client_info": {
+          "package_name": "vp.nam.noitamgiac"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3HE9dzGc1FVQgPYh14Fy2qinxg0v3gWM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:529401607724:android:0e43e105165eb8b37f8389",
+        "android_client_info": {
+          "package_name": "vp.nam.oanquan"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3HE9dzGc1FVQgPYh14Fy2qinxg0v3gWM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:529401607724:android:689d757980a6c3107f8389",
+        "android_client_info": {
+          "package_name": "vpn.digital.lockscreen"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3HE9dzGc1FVQgPYh14Fy2qinxg0v3gWM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:529401607724:android:9b527a2ee538909b7f8389",
+        "android_client_info": {
+          "package_name": "vpn.digital.loveapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3HE9dzGc1FVQgPYh14Fy2qinxg0v3gWM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:529401607724:android:827359da763a11727f8389",
+        "android_client_info": {
+          "package_name": "vpn.digital.myeyes"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3HE9dzGc1FVQgPYh14Fy2qinxg0v3gWM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
