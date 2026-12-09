@@ -20,12 +20,19 @@ import '../widgets/plate_painter.dart';
 class EyeTest extends StatefulWidget {
   const EyeTest({super.key});
 
+  /// Tests pin this so the plates are deterministic.
+  @visibleForTesting
+  static int? debugSeed;
+
   @override
   State<EyeTest> createState() => _EyeTestState();
 }
 
 class _EyeTestState extends State<EyeTest> {
   int _index = 0;
+
+  /// Varies the odd swatch and digit choices per run so retakes differ.
+  final _seed = EyeTest.debugSeed ?? DateTime.now().millisecondsSinceEpoch;
   final _score = <VisionMode, int>{
     VisionMode.protan: 0,
     VisionMode.deutan: 0,
@@ -36,13 +43,13 @@ class _EyeTestState extends State<EyeTest> {
   Plate get _plate => plates[_index % plates.length];
 
   /// Which of the four swatches is the odd one out, fixed per question.
-  int get _oddSwatch => (_index * 7 + 2) % 4;
+  int get _oddSwatch => (_index * 7 + 2 + _seed) % 4;
 
   /// Four digit choices including the answer, stable per question.
   List<int> get _choices {
     final answer = _plate.digit;
     final pool = glyphs.keys.where((d) => d != answer).toList()
-      ..shuffle(math.Random(_index + 1));
+      ..shuffle(math.Random(_seed + _index));
     return [answer, ...pool.take(3)]..sort();
   }
 

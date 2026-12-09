@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:my_eyes/main.dart';
+import 'package:my_eyes/screens/eye_test_screen.dart';
 import 'package:my_eyes/widgets/mode_controls.dart';
 import 'package:my_eyes/state/simulation_settings.dart';
 import 'package:my_eyes/models/eye_test_score.dart';
@@ -55,6 +56,7 @@ Future<MemoryPreferences> preferences(Brightness brightness) async {
 }
 
 void main() {
+  EyeTest.debugSeed = 0;
   setUp(() => SharedPreferences.setMockInitialValues({}));
   // The preview mode loads the SDK's system-default Android typeface, avoiding
   // Ahem's block glyphs. Fonts are only used in exported review screenshots.

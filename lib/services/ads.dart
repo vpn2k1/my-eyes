@@ -10,15 +10,20 @@ class Ads {
   static final enabled = ValueNotifier<bool>(false);
   static bool privacyOptionsRequired = false;
 
-  // Defaults are Google's sample banner units; release builds pass real ones
-  // with --dart-define=ADMOB_BANNER_ANDROID=... / ADMOB_BANNER_IOS=...
+  // Release builds default to the real units; debug/profile use Google's
+  // sample units so development never sends live ad requests. Override with
+  // --dart-define=ADMOB_BANNER_ANDROID=... / ADMOB_BANNER_IOS=...
   static const _androidBanner = String.fromEnvironment(
     'ADMOB_BANNER_ANDROID',
-    defaultValue: 'ca-app-pub-6166003229705732/9540515805',
+    defaultValue: kReleaseMode
+        ? 'ca-app-pub-6166003229705732/9540515805'
+        : 'ca-app-pub-3940256099942544/6300978111',
   );
   static const _iosBanner = String.fromEnvironment(
     'ADMOB_BANNER_IOS',
-    defaultValue: 'ca-app-pub-6166003229705732/3209097088',
+    defaultValue: kReleaseMode
+        ? 'ca-app-pub-6166003229705732/3209097088'
+        : 'ca-app-pub-3940256099942544/2934735716',
   );
 
   static String get bannerUnitId =>

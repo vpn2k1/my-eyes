@@ -36,6 +36,7 @@ class MemoryPreferences implements SharedPreferencesAsync {
 }
 
 void main() {
+  EyeTest.debugSeed = 0;
   testWidgets('onboarding can be skipped, persists, and can be reopened', (
     tester,
   ) async {
