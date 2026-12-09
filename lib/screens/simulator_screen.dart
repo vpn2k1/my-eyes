@@ -174,6 +174,7 @@ class _SimulatorState extends State<Simulator> with WidgetsBindingObserver {
       await opening.initialize();
       if (!_cameraWanted) return;
       final controller = opening;
+      _baseZoom = 1;
       _minZoom = await controller.getMinZoomLevel();
       _maxZoom = await controller.getMaxZoomLevel();
       _zoom = _minZoom;
@@ -258,7 +259,11 @@ class _SimulatorState extends State<Simulator> with WidgetsBindingObserver {
     final next = (_baseZoom * scale).clamp(_minZoom, _maxZoom);
     if (next == _zoom) return;
     _zoom = next;
-    await controller.setZoomLevel(_zoom);
+    try {
+      await controller.setZoomLevel(_zoom);
+    } catch (_) {
+      return; // controller was disposed mid-gesture (e.g. lens flip)
+    }
     if (!mounted || _disposed) return;
     _zoomLabelTimer?.cancel();
     _zoomLabelTimer = Timer(const Duration(seconds: 1), () {
@@ -640,7 +645,10 @@ class _SimulatorState extends State<Simulator> with WidgetsBindingObserver {
             end: begin == Alignment.topCenter
                 ? Alignment.bottomCenter
                 : Alignment.topCenter,
-            colors: [brandNavy, brandNavy.withValues(alpha: 0)],
+            colors: [
+              brandNavy.withValues(alpha: .85),
+              brandNavy.withValues(alpha: 0),
+            ],
           ),
         ),
         child: child,
@@ -692,6 +700,10 @@ class _SimulatorState extends State<Simulator> with WidgetsBindingObserver {
       'scene' => context.t(
         'This scene could not load.',
         'Không tải được tình huống này.',
+      ),
+      _ when _lens == CameraLensDirection.front => context.t(
+        'The front camera could not start.',
+        'Không thể mở camera trước.',
       ),
       _ => context.t(
         'The rear camera could not start.',
